@@ -4,10 +4,10 @@ Title: Calibrating Multi-Method Consensus Rules for Differential Item
         Functioning
 Version: 0.1.0
 Authors@R: c(
-    person("Arief", "Nurrahman", role = c("aut", "cre"), email = "ariefnurrahman@uny.ac.id"),
-    person("Sukirno", role = "aut"),
-    person("Ali", "Muhson", role = "aut"),
-    person("Heri", "Retnawati", role = "aut"))
+    person("Arief", "Nurrahman", role = c("aut", "cre"), email = "ariefnurrahman@uny.ac.id",
+           comment = c(ORCID = "0000-0002-3356-8909")),
+    person("Sukirno", role = "aut", comment = c(ORCID = "0000-0002-1914-937X")),
+    person("Ali", "Muhson", role = "aut", comment = c(ORCID = "0000-0002-0469-5263")))
 Description: Applied studies of differential item functioning (DIF) often flag
     an item when several detection methods agree (for example, Mantel-Haenszel,
     Lord's chi-square and Raju's unsigned area). Because these methods are
@@ -20,16 +20,11 @@ Description: Applied studies of differential item functioning (DIF) often flag
     a calibrated p-value for the number of agreeing methods, and the power and
     minimum detectable DIF of each rule.
 License: GPL (>= 3)
+URL: https://github.com/arfnurrahman/difconsensus
+BugReports: https://github.com/arfnurrahman/difconsensus/issues
 Encoding: UTF-8
 LazyData: true
 Depends: R (>= 4.1)
 Imports: stats, parallel
 Suggests: testthat (>= 3.0.0)
 Config/testthat/edition: 3
-NeedsCompilation: no
-Packaged: 2026-12-20 14:14:52 UTC; root
-Author: Arief Nurrahman [aut, cre],
-  Sukirno [aut],
-  Ali Muhson [aut],
-  Heri Retnawati [aut]
-Maintainer: Arief Nurrahman <ariefnurrahman@uny.ac.id>

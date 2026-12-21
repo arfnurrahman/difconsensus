@@ -16,7 +16,7 @@ bootstrap from the fitted no-DIF two-group 2PL model.
 
 ```r
 # install.packages("remotes")
-remotes::install_github("USERNAME/difconsensus")
+remotes::install_github("arfnurrahman/difconsensus")
 ```
 
 ## Usage
@@ -40,7 +40,7 @@ Scripts that reproduce the analyses in the accompanying article are in
 
 ## Citation
 
-Nurrahman, A., Sukirno, Muhson, A., & Retnawati, H. (2026). difconsensus: An R package for calibrating multi-method consensus rules in DIF screening. Manuscript submitted to *Applied Psychological Measurement*.
+Nurrahman, A., Sukirno, & Muhson, A. (2026). difconsensus: An R package for calibrating multi-method consensus rules in DIF screening. Manuscript submitted to *Applied Psychological Measurement*.
 
 ## License
 
