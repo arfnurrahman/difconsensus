@@ -1,0 +1,23 @@
+library(difconsensus)
+d <- read.csv("data/data_UAS_DIF.csv"); X <- as.matrix(d[,1:15]); g <- as.integer(d$gender==2)
+mh <- dif_mh(X,g)
+s <- rowSums(X); dev <- c()
+for (j in 1:15) { tab <- table(factor(g,levels=0:1), factor(X[,j],levels=1:0), s)
+  tab <- tab[,,apply(tab,3,sum)>1, drop=FALSE]; mt <- mantelhaen.test(tab)
+  dev <- rbind(dev, c(mt$statistic - mh$stat[j], mt$estimate - mh$alphaMH[j])) }
+cat("MH max abs diff (stat, OR):", apply(abs(dev),2,max), "\n")
+f <- fit_2pl(X[g==0,]); Xr <- X[g==0,]
+llint <- sum(log(apply(Xr,1,function(x) integrate(function(t) sapply(t,function(tt){p<-plogis(f$a*tt+f$d); prod(p^x*(1-p)^(1-x))})*dnorm(t),-Inf,Inf,rel.tol=1e-10)$value)))
+cat("loglik quadrature vs integrate:", f$loglik, llint, "\n")
+fits <- list(R=f, F=fit_2pl(X[g==1,]))
+mF <- difconsensus:::.link_ms(f$pars, fits$F$pars, 1:15); ra <- dif_raju(X,g,fits=fits)
+num <- sapply(1:15,function(j) integrate(function(t) abs(plogis(mF[j,1]*(t-mF[j,2]))-plogis(f$pars[j,1]*(t-f$pars[j,2]))),-Inf,Inf, subdivisions=2000)$value)
+cat("Raju |H| closed form vs numerical, max diff:", max(abs(abs(ra$H)-num)), "\n")
+set.seed(1); a0 <- runif(15,.6,2); b0 <- rnorm(15); sm <- sim_2pl(a0,b0,20000,0)
+fr <- fit_2pl(sm$X[1:20000,]); cat("recovery max |a|,|b| error:", max(abs(fr$a-a0)), max(abs(fr$b-b0)), "\n")
+sm <- sim_2pl(a0,b0,10000,10000,mu_focal=.5,sd_focal=1.3); mg <- fit_2pl_mg(sm$X,sm$group)
+cat("mg mu, sd:", mg$mu_focal, mg$sd_focal, "\n")
+# SE check: empirical SD of estimates over replications vs mean model SE
+set.seed(2); est <- replicate(200, { s1 <- sim_2pl(a0,b0,250,0); fx <- fit_2pl(s1$X[1:250,]); c(fx$pars[,"b"], fx$pars[,"se(b)"]) })
+cat("SE(b) model/empirical ratio (median over items):", median(rowMeans(est[16:30,])/apply(est[1:15,],1,sd)), "\n")
+print(system.time(for(i in 1:10) dif_screen(X,g)))

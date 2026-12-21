@@ -1,0 +1,35 @@
+Package: difconsensus
+Type: Package
+Title: Calibrating Multi-Method Consensus Rules for Differential Item
+        Functioning
+Version: 0.1.0
+Authors@R: c(
+    person("Arief", "Nurrahman", role = c("aut", "cre"), email = "ariefnurrahman@uny.ac.id"),
+    person("Sukirno", role = "aut"),
+    person("Ali", "Muhson", role = "aut"),
+    person("Heri", "Retnawati", role = "aut"))
+Description: Applied studies of differential item functioning (DIF) often flag
+    an item when several detection methods agree (for example, Mantel-Haenszel,
+    Lord's chi-square and Raju's unsigned area). Because these methods are
+    computed from the same responses, their decisions are dependent, and the
+    Type I error and power of a 'k of m methods' rule are unknown. The package
+    screens dichotomous items with the three methods and then calibrates every
+    single-method and consensus rule to the observed design by parametric
+    bootstrap from a fitted no-DIF two-parameter logistic model. It returns
+    item-level and test-level false-flag rates, the dependence among methods,
+    a calibrated p-value for the number of agreeing methods, and the power and
+    minimum detectable DIF of each rule.
+License: GPL (>= 3)
+Encoding: UTF-8
+LazyData: true
+Depends: R (>= 4.1)
+Imports: stats, parallel
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+NeedsCompilation: no
+Packaged: 2026-12-20 14:14:52 UTC; root
+Author: Arief Nurrahman [aut, cre],
+  Sukirno [aut],
+  Ali Muhson [aut],
+  Heri Retnawati [aut]
+Maintainer: Arief Nurrahman <ariefnurrahman@uny.ac.id>
