@@ -16,7 +16,7 @@ bootstrap from the fitted no-DIF two-group 2PL model.
 
 ```r
 # install.packages("remotes")
-remotes::install_github("arfnurrahman/difconsensus")
+remotes::install_github("difconsensus/difconsensus")
 ```
 
 ## Usage
