@@ -20,8 +20,8 @@ Description: Applied studies of differential item functioning (DIF) often flag
     a calibrated p-value for the number of agreeing methods, and the power and
     minimum detectable DIF of each rule.
 License: GPL (>= 3)
-URL: https://github.com/arfnurrahman/difconsensus
-BugReports: https://github.com/arfnurrahman/difconsensus/issues
+URL: https://github.com/difconsensus/difconsensus
+BugReports: https://github.com/difconsensus/difconsensus/issues
 Encoding: UTF-8
 LazyData: true
 Depends: R (>= 4.1)
